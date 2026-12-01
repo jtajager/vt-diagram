@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbfaf6">
+    <title>Het v-t-diagram | Natuurkunde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../Gedeeld/navigation.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <nav class="header-navigation" aria-label="Paginanavigatie">
+                <a class="brand" href="../index.html" aria-label="Terug naar de natuurkundepagina">
+                    <span class="brand-mark" aria-hidden="true">↗</span>
+                    <span>Natuurkunderuimte <span class="brand-dot">.</span></span>
+                </a>
+                <a class="instructieruimte-link" href="../../index.html">Instructieruimte</a>
+            </nav>
+            <p class="header-label">Beweging in beeld</p>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Natuurkunde · 2 vwo</p>
+            <h1 id="page-title">Het v-t-diagram</h1>
+            <p class="intro-text">Bekijk een beweging en ontdek hoe de snelheid verandert in een snelheid-tijd-diagram.</p>
+        </section>
+
+        <section class="learning-goals" aria-labelledby="learning-goals-title">
+            <h2 id="learning-goals-title">Wat leer je?</h2>
+            <p>Je leest in een v-t-diagram af hoe de snelheid verandert en herkent versnellen, constante snelheid en afremmen aan de vorm van de lijn.</p>
+        </section>
+
+        <section class="lesson-card" aria-label="Interactief v-t-diagram">
+            <div class="toolbar">
+                <div class="info-wrap">
+                    <button class="info-button" type="button" aria-label="Uitleg over de bediening" aria-describedby="help-text">i</button>
+                    <span class="tooltip" id="help-text" role="tooltip">Gebruik de bedieningsbalk onderaan om een scène te kiezen en de beweging af te spelen. Kies eventueel 2× of 4× afspeelsnelheid. Met de stapknoppen ga je naar de volgende of vorige hele seconde. Pauzeer of begin opnieuw met de andere knoppen.</span>
+                </div>
+            </div>
+
+            <p class="scene-description" id="scene-description"></p>
+
+            <div class="visual-grid" id="visual-grid">
+                <section class="visual-panel scene-panel" aria-labelledby="scene-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="panel-kicker">De beweging</p>
+                            <h2 id="scene-title">Lift omhoog</h2>
+                        </div>
+                        <span class="direction-label" id="direction-label">Omhoog ↑</span>
+                    </div>
+                    <div class="illustration">
+                        <svg id="lift-scene" viewBox="0 0 400 650" role="img" aria-label="Een lift beweegt omhoog in een liftschacht">
+                            <rect class="sky" x="0" y="0" width="400" height="650" rx="14"></rect>
+                            <rect class="building" x="95" y="16" width="210" height="634" rx="7"></rect>
+                            <path class="floor-line" d="M95 74H305 M95 130H305 M95 186H305 M95 242H305 M95 298H305 M95 354H305 M95 410H305 M95 466H305 M95 522H305 M95 578H305"></path>
+                            <rect class="shaft" x="150" y="24" width="100" height="616" rx="4"></rect>
+                            <path class="cable" id="lift-cable" d="M200 24V564"></path>
+                            <g id="lift-car">
+                                <rect class="lift-body" x="158" y="564" width="84" height="68" rx="5"></rect>
+                                <path class="lift-doors" d="M200 568V628 M164 628H236"></path>
+                                <circle class="lift-light" cx="230" cy="574" r="3"></circle>
+                            </g>
+                            <g id="lift-trail" aria-hidden="true"></g>
+                        </svg>
+                        <svg id="skier-scene" viewBox="0 0 700 300" role="img" aria-label="Een skiër gaat een helling af" hidden>
+                            <rect class="sky" x="0" y="0" width="700" height="300" rx="14"></rect>
+                            <circle class="sun" cx="610" cy="50" r="24"></circle>
+                            <path class="mountain-back" d="M0 140L115 35L215 150L315 55L435 170L510 85L700 245V300H0Z"></path>
+                            <path class="snow" d="M0 75L700 250V300H0Z"></path>
+                            <path class="slope-line" d="M0 75L700 250"></path>
+                            <g id="skier">
+                                <circle class="skier-head" cx="0" cy="-35" r="8"></circle>
+                                <path class="skier-body" d="M0 -26L-8 -13L5 -6 M-5 -19L12 -14 M-8 -13L-16 -2 M5 -6L13 0"></path>
+                                <path class="skis" d="M-25 -6.25L24 6"></path>
+                                <path class="ski-pole" d="M12 -14L22 7"></path>
+                            </g>
+                            <g id="ski-trail" aria-hidden="true"></g>
+                        </svg>
+                    </div>
+                    <p class="scene-caption" id="scene-caption"></p>
+                </section>
+
+                <section class="visual-panel chart-panel" aria-labelledby="diagram-title">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="panel-kicker">De grafiek</p>
+                            <h2 id="diagram-title">v-t-diagram</h2>
+                        </div>
+                    </div>
+                    <div class="readouts" aria-label="Actuele tijd en snelheid">
+                        <div><span>Tijd</span><strong id="time-value">0,0 s</strong></div>
+                        <div><span>Snelheid</span><strong id="velocity-value">0,0 m/s</strong></div>
+                    </div>
+                    <div class="chart-container" id="chart-container">
+                        <canvas id="velocity-chart" role="img" aria-label="Snelheid-tijd-diagram met de tijd op de horizontale as en de snelheid op de verticale as"></canvas>
+                    </div>
+                    <p class="chart-status" id="chart-status" role="status">Druk op Start of ga stap voor stap vooruit.</p>
+                </section>
+            </div>
+
+            <section class="explanation" aria-labelledby="explanation-title">
+                <span class="explanation-icon" aria-hidden="true">↗</span>
+                <div>
+                    <p class="panel-kicker">Stap voor stap</p>
+                    <h2 id="explanation-title">Wat zie je in het diagram?</h2>
+                    <div id="explanation-text" aria-live="polite"></div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="site-footer"><p>Stap voor stap kom je er wel</p></footer>
+    <div class="control-bar" role="region" aria-label="Bediening van de animatie">
+        <div class="playback-controls">
+            <div class="scene-picker">
+                <label for="scene">Kies een scène</label>
+                <select id="scene">
+                    <option value="lift">Lift omhoog</option>
+                    <option value="skier">Skiër op de helling</option>
+                </select>
+            </div>
+            <button class="button button-primary" id="start-button" type="button">▶ Start</button>
+            <button class="button button-secondary" id="step-button" type="button">↷ Stap vooruit</button>
+            <button class="button button-secondary" id="back-button" type="button">↶ Stap achteruit</button>
+            <div class="speed-picker">
+                <label for="playback-speed">Afspeelsnelheid</label>
+                <select id="playback-speed">
+                    <option value="1">Normaal (1×)</option>
+                    <option value="2">2×</option>
+                    <option value="4">4×</option>
+                </select>
+            </div>
+            <button class="button button-secondary" id="reset-button" type="button">↻ Opnieuw</button>
+        </div>
+    </div>
+</body>
+</html>
